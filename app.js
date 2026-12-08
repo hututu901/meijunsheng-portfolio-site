@@ -1,0 +1,118 @@
+"use strict";
+const studio=document.querySelector('#studio'),still=document.querySelector('#still');
+const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.dock button')];
+const scroller=document.querySelector('.pages'),scrollCue=document.querySelector('#scroll-cue');
+const hashes=['intro','skills','work','archive'],titles=['首页','能力','作品','创作方法'];
+const statusEl=document.querySelector('#play-status'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const clips=[1,2,3,4].map(n=>({src:`素材/镜头${n}.mp4`,end:`assets/clip-${n}-end.jpg`}));
+const videos=clips.map(c=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.src=c.src;document.querySelector('.scene').append(v);return v;});
+clips.forEach(c=>{const img=new Image();img.src=c.end;});
+let current=-1,version=0,watchdog,filter='image',filterVersion=0;
+const entryAnimations=new Set();
+function cancelEntrances(){window.portfolioSound?.cancel();entryAnimations.forEach(a=>a.cancel());entryAnimations.clear();}
+function animateEntry(el,delay=0){
+ if(reduced.matches||!el.animate)return;
+ const a=el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,delay,easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'});
+ entryAnimations.add(a);a.onfinish=()=>entryAnimations.delete(a);a.oncancel=()=>entryAnimations.delete(a);
+}
+function animateCovers(delay=0){
+ if(reduced.matches)return;
+ const cards=[...track.children];if(!cards.length)return;
+ window.portfolioSound?.cards(delay);
+ track.scrollLeft=0;
+ const origin=cards[0].getBoundingClientRect().left;
+ cards.forEach((card,i)=>{
+  if(!card.animate)return;
+  const distance=origin-card.getBoundingClientRect().left;
+  const a=card.animate([
+   {transform:`translateX(${distance}px) rotate(${-i*1.2}deg) scale(.97)`},
+   {transform:'translateX(0) rotate(0deg) scale(1)'}
+  ],{duration:600,delay:delay+i*85,easing:'cubic-bezier(.22,.7,.25,1)',fill:'backwards'});
+  entryAnimations.add(a);a.onfinish=()=>entryAnimations.delete(a);a.oncancel=()=>entryAnimations.delete(a);
+ });
+}
+function reveal(i,token){
+ if(token!==version||pages[i].classList.contains('revealed'))return;
+ const page=pages[i];page.classList.add('revealed');page.inert=false;statusEl.textContent=titles[i];
+ page.querySelectorAll('.enter').forEach(el=>{
+  if(el.classList.contains('work-shelf'))return;
+  let delay=Number(el.style.getPropertyValue('--order')||0)*150;
+  if(i===3&&el.classList.contains('method'))delay=300+[...page.querySelectorAll('.method')].indexOf(el)*400;
+  if(el.classList.contains('contact-cta'))delay=1500;
+  animateEntry(el,delay);
+ });
+ if(i===2)animateCovers(350);
+}
+function settle(i,token){if(token!==version)return;clearTimeout(watchdog);videos.forEach(v=>v.pause());still.src=clips[i].end;videos.forEach(v=>v.classList.remove('visible'));reveal(i,token);}
+async function showPage(i){
+ if(i<0||i>3)return;const token=++version;clearTimeout(watchdog);cancelEntrances();nav.forEach((b,n)=>n===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ videos.forEach(v=>v.pause());if(current>=0)pages[current].classList.add('leaving');
+ if(current>=0&&!reduced.matches)await new Promise(r=>setTimeout(r,120));if(token!==version)return;
+ current=i;studio.dataset.page=i;scrollCue.hidden=i===3;pages.forEach((p,n)=>{p.hidden=false;p.inert=true;p.classList.remove('revealed','leaving');});
+ try{history.replaceState(null,'','#'+hashes[i]);}catch{}
+ if(reduced.matches){settle(i,token);return;}const v=videos[i];v.currentTime=0;
+ v.onended=()=>settle(i,token);v.onerror=()=>settle(i,token);
+ v.ontimeupdate=()=>{if(v.duration&&v.currentTime>=v.duration-.55)reveal(i,token);};
+ v.onplaying=()=>{const swap=()=>{if(token!==version)return;videos.forEach(x=>x.classList.toggle('visible',x===v));};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(swap);else swap();};
+ watchdog=setTimeout(()=>settle(i,token),10000);
+ try{await v.play();if(token!==version)v.pause();}catch{settle(i,token);}
+}
+let scrollTimer, pendingPage=-1;
+function activatePage(i){if(i===current||i===pendingPage)return;pendingPage=i;showPage(i).finally(()=>{if(pendingPage===i)pendingPage=-1;});}
+function scrollFinished(){
+ clearTimeout(scrollTimer);if(detail.open)return;
+ const height=scroller.clientHeight;if(!height)return;
+ const i=Math.max(0,Math.min(3,Math.round(scroller.scrollTop/height)));
+ if(Math.abs(scroller.scrollTop-i*height)<3)activatePage(i);
+}
+scroller.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(scrollFinished,130);},{passive:true});
+scroller.addEventListener('scrollend',scrollFinished);
+function navigateTo(i){
+ if(i<0||i>3||detail.open)return;
+ const top=i*scroller.clientHeight;
+ if(Math.abs(scroller.scrollTop-top)<3){showPage(i);return;}
+ scroller.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigateTo(Number(b.dataset.go))));
+scrollCue.addEventListener('click',()=>navigateTo(current+1));
+window.addEventListener('hashchange',()=>{const i=hashes.indexOf(location.hash.slice(1));if(i>=0)navigateTo(i);});
+scroller.addEventListener('keydown',e=>{
+ if(detail.open||e.target.closest('button,a,input,textarea,[role="tablist"],.cover-track'))return;
+ let destination;if(e.key==='ArrowDown'||e.key==='PageDown')destination=current+1;
+ if(e.key==='ArrowUp'||e.key==='PageUp')destination=current-1;
+ if(e.key==='Home')destination=0;if(e.key==='End')destination=3;
+ if(destination!==undefined){e.preventDefault();navigateTo(destination);}
+});
+let scrollHeight=scroller.clientHeight;
+new ResizeObserver(()=>{const h=scroller.clientHeight;if(h!==scrollHeight&&current>=0){scrollHeight=h;scroller.scrollTo({top:current*h,behavior:'instant'});}}).observe(scroller);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&current>=0)settle(current,version);});
+reduced.addEventListener('change',()=>{if(reduced.matches&&current>=0){cancelEntrances();settle(current,version);}});
+const detail=document.querySelector('#detail'),detailContent=document.querySelector('#detail-content');
+const biography='我关注 AI 如何参与视觉内容创作，从产品信息拆解、画面构思、提示词编写，到生成效果验证和多轮迭代，探索产品视觉表达的更多可能。';
+const entries={
+ content:'<h2>内容制作</h2><p>围绕产品和用户场景完成选题、脚本、拍摄与剪辑，产出适合抖音、小红书、视频号和公众号的内容。</p><p>具备发布、投放协作与复盘经验，可参与从策划到发布的内容生产流程。</p>',
+ contact:`<p class="eyebrow">LET’S CREATE</p><h2>聊聊新的创作机会。</h2><p>梅俊生 · AI 视觉内容 / AIGC 视觉创作 / 内容运营</p><p>${biography}</p><a class="phone" href="tel:15794454784">157 9445 4784</a><button class="primary" id="copy-phone">复制电话号码</button><p id="copy-status" role="status"></p>`,
+ planning:'<p class="eyebrow">VISUAL PLANNING</p><h2>先理解，再表达。</h2><p>从产品信息与使用场景出发，梳理画面需要传递的重点，再确定视觉方向、构图与内容层级。</p><p>活动策划与新媒体运营经历，让我习惯先理解需求，再组织内容和传播表达。</p>',
+ prompt:'<p class="eyebrow">PROMPT DESIGN</p><h2>把构想写成可执行的描述。</h2><p>围绕主体、场景、构图、光线与画面约束编写提示词，开展产品视觉、详情页画面和双语生图提示词练习。</p><div class="dialog-tools"><span>即梦</span><span>豆包</span><span>ChatGPT</span><span>WorkBuddy</span><span>Codex</span><span>扣子</span><span>ComfyUI</span></div>',
+ iteration:'<p class="eyebrow">ITERATE & REFINE</p><h2>让每一轮调整有依据。</h2><p>对照创作目标检查生成效果，调整提示词和参考图，逐步优化主体一致性、构图、物品朝向和镜头衔接。</p><p>结合选题、脚本、拍摄、剪辑到发布复盘的内容生产经验，把单张画面放进完整的表达中。</p>',
+ process:'<p class="eyebrow">STUDIO FILM · 创作记录</p><h2>让一个工作室，串起四个镜头。</h2><p>从人物三视图与场景参考开始，确定人物形象、桌椅位置与空间布局。为每个镜头设计起始画面，逐轮调整转身动作、运镜速度与观看方向。</p><p>转身与镜头推进 → 回到工作状态 → 走近桌面 → 展开工作空间。</p><p>这组短片用于个人网站的四屏叙事。画面与提示词分类展示的是本项目的关键帧及创作整理。</p>',
+ 'prompt-sample':'<p class="eyebrow">提示词示例 · 根据本项目创作要求整理</p><h2>自然转身，回到镜头前。</h2><p>9:16 竖屏，延续参考图中的人物外貌、服装与工作室布局。人物坐在椅子上工作，像听到熟悉的人打招呼，先自然转头，再随转椅转身看向镜头，表情放松，嘴角轻微上扬。镜头平稳向前推进，最终形成中心偏右的半身构图。动作保持日常速度，房间、桌面物品、屏幕内容与光影连续稳定。</p><p>控制重点：人物一致性、表情幅度、动作速度、空间连续性。</p>'
+};
+
+function openDialog(kind){if(current>=0)settle(current,version);detailContent.innerHTML=entries[kind]||entries.prompt;detail.showModal();detail.scrollTop=0;}
+document.querySelectorAll('[data-dialog]').forEach(b=>b.addEventListener('click',()=>openDialog(b.dataset.dialog)));
+document.querySelector('#close-dialog').addEventListener('click',()=>detail.close());
+detail.addEventListener('close',()=>{detail.querySelectorAll('video').forEach(v=>v.pause());});
+detail.addEventListener('click',async e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close();}if(e.target.id==='copy-phone'){try{await navigator.clipboard.writeText('15794454784');document.querySelector('#copy-status').textContent='电话号码已复制';}catch{document.querySelector('#copy-status').textContent='请长按号码复制：15794454784';}}});
+const descriptions={image:'用 AI 探索产品、人物与场景的视觉表达。',video:'用 AI 将创意转化为动态影像与叙事。',text:'将创作意图拆解为可执行的生成描述。'};
+const labels={image:'图片作品',video:'视频作品',text:'提示词'};
+const work=document.querySelector('#work-content'),track=document.querySelector('#cover-track');
+function renderWork(type){filter=type;document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===type;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;});work.setAttribute('aria-labelledby','tab-'+type);document.querySelector('#work-description').textContent=descriptions[type];track.replaceChildren();
+ const items=window.PORTFOLIO?.[type]||[];
+ for(let i=0;i<5;i++){const item=items[i]||{},card=document.createElement(item.cover?'button':'div');card.className='cover'+(item.cover?'':' empty');if(item.cover){const img=new Image();img.src=item.cover;img.alt=item.title||labels[type]+' '+(i+1);card.append(img);card.setAttribute('aria-label','查看'+img.alt);card.addEventListener('click',()=>{detailContent.replaceChildren();const h=document.createElement('h2');h.textContent=item.title||labels[type];detailContent.append(h);if(type==='text'){const body=document.createElement('p');body.className='prompt-body';body.textContent=item.text||'';detailContent.append(body);}else{const media=document.createElement(type==='video'?'video':'img');media.src=item.src||item.cover;if(type==='video'){media.controls=true;media.playsInline=true;media.poster=item.cover;}else media.alt=item.title||labels[type];detailContent.append(media);}detail.showModal();detail.scrollTop=0;});}else{card.setAttribute('role','img');card.setAttribute('aria-label',labels[type]+'预留封面 '+(i+1));const number=document.createElement('span');number.className='slot-number';number.textContent=String(i+1).padStart(2,'0');const label=document.createElement('span');label.className='slot-label';label.textContent=labels[type];const note=document.createElement('small');note.textContent='待更新';label.append(note);card.append(number,label);}track.append(card);}
+ track.scrollLeft=0;
+}
+async function changeFilter(type){if(type===filter)return;window.portfolioSound?.cancel();const token=++filterVersion;work.classList.add('changing');if(!reduced.matches)await new Promise(r=>setTimeout(r,130));if(token!==filterVersion)return;renderWork(type);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token===filterVersion){work.classList.remove('changing');animateEntry(document.querySelector('#work-description'));animateCovers(120);}}));}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>changeFilter(b.dataset.filter)));
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const all=['image','video','text'];const i=e.key==='Home'?0:e.key==='End'?2:(all.indexOf(filter)+(e.key==='ArrowRight'?1:2))%3;changeFilter(all[i]);document.querySelector('#tab-'+all[i]).focus();});
+renderWork('image');const initialPage=Math.max(0,hashes.indexOf(location.hash.slice(1)));scroller.scrollTo({top:initialPage*scroller.clientHeight,behavior:'instant'});activatePage(initialPage);
