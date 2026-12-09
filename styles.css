@@ -42,8 +42,7 @@ dialog{border:1px solid white;border-radius:20px;padding:0;color:#25322b;backgro
 
 /* Outline follows the font size; small copy stays unoutlined. */
 .page h1,.page h2,.page h3,.skill-row strong,.archive header>.page-note{
- -webkit-text-stroke:.01em rgba(255,255,255,.9);
- paint-order:stroke fill;
+ -webkit-text-stroke:0;
  text-shadow:none!important;
 }
 @media(max-height:720px){.archive header>.page-note{-webkit-text-stroke:0}}
@@ -182,3 +181,35 @@ dialog{border:1px solid white;border-radius:20px;padding:0;color:#25322b;backgro
 @media(max-width:370px){
  .capability .compact-skill .skill-heading{grid-template-columns:20px max-content minmax(0,1fr);gap:6px}
 }
+
+/* Smaller capability silhouettes, including their type and spacing. */
+.capability .skill-panel{scale:.84;transform-origin:center bottom;max-height:none;overflow:visible;bottom:calc(var(--bottom) + 103px)}
+/* Keep the reading column over the light doorway, above the laptop. */
+.archive .method-panel{position:absolute;left:12%;width:50%;top:calc(var(--top) + 90px);margin:0;gap:0}
+.archive .method{min-height:0;padding:0 0 22px;gap:10px}
+.archive .method>div{min-width:0}
+.archive .method h3{font-size:18px;line-height:26px;color:#000}
+.archive .method p{font-size:12px;line-height:1.65;margin-top:3px;color:#000;text-wrap:pretty}
+.archive .method:last-child{padding-bottom:0;min-height:0}
+.archive .method:not(:last-child):after{bottom:5px}
+@media(max-height:720px){
+ .archive .method-panel{top:calc(var(--top) + 74px);left:12%;width:52%}
+ .archive .method{padding-bottom:12px;gap:9px}
+ .archive .method h3{font-size:17px;line-height:24px}
+ .archive .method p{font-size:11px;line-height:1.5}
+}
+/* Personal information is readable and selectable in the contact sheet. */
+#detail-content .profile-heading{margin-bottom:22px}
+#detail-content .profile-heading h2{margin:0 0 6px;font-size:30px}
+#detail-content .profile-heading p{margin:0;color:#171917;font-size:14px}
+.profile-data{margin:0;display:grid;gap:0}
+.profile-data>div{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:13px 0;border-top:1px solid #e7e5df;font-size:14px;line-height:1.6}
+.profile-data dt{color:#62665d}.profile-data dd{margin:0;color:#171917}
+.profile-data a{text-decoration:none;font-variant-numeric:tabular-nums}
+.profile-data .wechat-note{display:block;color:#62665d;font-size:12px}
+.copy-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.copy-actions button{padding:12px 8px;font-size:13px;border-radius:13px;background:#ebece5;color:#171917;min-height:46px}
+.copy-actions button:last-child{background:#242923;color:#fff}
+#detail-content #copy-status{font-size:12px;min-height:22px;margin:10px 0 0;color:#394133}
+.copy-fallback{width:100%;min-height:180px;resize:vertical;font:inherit;line-height:1.6;border:1px solid #ccc;border-radius:8px;padding:10px}
+*,*::before,*::after{-webkit-text-stroke:0!important;text-shadow:none!important}

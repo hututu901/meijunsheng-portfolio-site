@@ -102,10 +102,18 @@ new ResizeObserver(()=>{const h=scroller.clientHeight;if(h!==scrollHeight&&curre
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&current>=0)settle(current,version);});
 reduced.addEventListener('change',()=>{if(reduced.matches&&current>=0){cancelEntrances();settle(current,version);}});
 const detail=document.querySelector('#detail'),detailContent=document.querySelector('#detail-content');
-const biography='我关注 AI 如何参与视觉内容创作，从产品信息拆解、画面构思、提示词编写，到生成效果验证和多轮迭代，探索产品视觉表达的更多可能。';
+const profile={name:'梅俊生',age:'26 岁',location:'深圳龙岗',role:'AIGC 设计师',experience:'6 年',background:'新媒体运营 / 内容创作 / 活动策划',phone:'15794454784'};
+const profileText=[`姓名：${profile.name}`,`年龄：${profile.age}`,`所在地：${profile.location}`,`岗位：${profile.role}`,`工作年限：${profile.experience}`,`工作背景：${profile.background}`,`联系电话：${profile.phone}（微信同号）`].join('\n');
+const contactMarkup=`<div class="profile-heading"><h2>${profile.name}</h2><p>${profile.role}</p></div><dl class="profile-data"><div><dt>年龄</dt><dd>${profile.age}</dd></div><div><dt>所在地</dt><dd>${profile.location}</dd></div><div><dt>工作年限</dt><dd>${profile.experience}</dd></div><div><dt>工作背景</dt><dd>${profile.background}</dd></div><div><dt>联系方式</dt><dd><a href="tel:${profile.phone}">${profile.phone}</a><span class="wechat-note">微信同号</span></dd></div></dl><div class="copy-actions"><button id="copy-phone">复制电话号码</button><button id="copy-profile">复制全部信息</button></div><p id="copy-status" role="status" aria-live="polite"></p>`;
+async function copyContact(all){
+ const text=all?profileText:profile.phone,status=document.querySelector('#copy-status');
+ document.querySelector('.copy-fallback')?.remove();
+ try{await navigator.clipboard.writeText(text);status.textContent=all?'全部个人信息已复制':'电话号码已复制';}
+ catch{const field=document.createElement('textarea');field.className='copy-fallback';field.readOnly=true;field.value=text;field.setAttribute('aria-label',all?'个人信息，长按复制':'电话号码，长按复制');status.after(field);field.focus();field.select();status.textContent='请长按下方已选中的内容复制。';}
+}
 const entries={
  content:'<h2>内容制作</h2><p>围绕产品和用户场景完成选题、脚本、拍摄与剪辑，产出适合抖音、小红书、视频号和公众号的内容。</p><p>具备发布、投放协作与复盘经验，可参与从策划到发布的内容生产流程。</p>',
- contact:`<p class="eyebrow">LET’S CREATE</p><h2>聊聊新的创作机会。</h2><p>梅俊生 · AI 视觉内容 / AIGC 视觉创作 / 内容运营</p><p>${biography}</p><a class="phone" href="tel:15794454784">157 9445 4784</a><button class="primary" id="copy-phone">复制电话号码</button><p id="copy-status" role="status"></p>`,
+ contact:contactMarkup,
  planning:'<p class="eyebrow">VISUAL PLANNING</p><h2>先理解，再表达。</h2><p>从产品信息与使用场景出发，梳理画面需要传递的重点，再确定视觉方向、构图与内容层级。</p><p>活动策划与新媒体运营经历，让我习惯先理解需求，再组织内容和传播表达。</p>',
  prompt:'<p class="eyebrow">PROMPT DESIGN</p><h2>把构想写成可执行的描述。</h2><p>围绕主体、场景、构图、光线与画面约束编写提示词，开展产品视觉、详情页画面和双语生图提示词练习。</p><div class="dialog-tools"><span>即梦</span><span>豆包</span><span>ChatGPT</span><span>WorkBuddy</span><span>Codex</span><span>扣子</span><span>ComfyUI</span></div>',
  iteration:'<p class="eyebrow">ITERATE & REFINE</p><h2>让每一轮调整有依据。</h2><p>对照创作目标检查生成效果，调整提示词和参考图，逐步优化主体一致性、构图、物品朝向和镜头衔接。</p><p>结合选题、脚本、拍摄、剪辑到发布复盘的内容生产经验，把单张画面放进完整的表达中。</p>',
@@ -117,7 +125,7 @@ function openDialog(kind){if(current>=0)settle(current,version);detailContent.in
 document.querySelectorAll('[data-dialog]').forEach(b=>b.addEventListener('click',()=>openDialog(b.dataset.dialog)));
 document.querySelector('#close-dialog').addEventListener('click',()=>detail.close());
 detail.addEventListener('close',()=>{detail.querySelectorAll('video').forEach(v=>v.pause());});
-detail.addEventListener('click',async e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close();}if(e.target.id==='copy-phone'){try{await navigator.clipboard.writeText('15794454784');document.querySelector('#copy-status').textContent='电话号码已复制';}catch{document.querySelector('#copy-status').textContent='请长按号码复制：15794454784';}}});
+detail.addEventListener('click',async e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close();}if(e.target.closest('#copy-phone'))await copyContact(false);if(e.target.closest('#copy-profile'))await copyContact(true);});
 const descriptions={image:'用 AI 探索产品、人物与场景的视觉表达。',video:'用 AI 将创意转化为动态影像与叙事。',text:'将创作意图拆解为可执行的生成描述。'};
 const labels={image:'图片作品',video:'视频作品',text:'提示词'};
 const work=document.querySelector('#work-content'),track=document.querySelector('#cover-track');
