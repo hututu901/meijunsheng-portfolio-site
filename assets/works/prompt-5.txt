@@ -1,0 +1,74 @@
+小何瑜伽垫
+
+实际 API 双语生图提示词
+
+说明
+Image 1 = 瑜伽垫产品参考；Image 2 = 小何 logo 参考。以下为提交给接口的中英双语提示词。
+
+统一产品锁定
+
+中文
+仅参考输入图1产品和输入图2 logo。严格锁定雾蓝灰色长方形圆角加厚瑜伽垫、细腻皮纹表面、深色底部防滑纹理、白色绑带与黑色调节扣、卷筒结构、颜色比例和材质；logo只使用图2黑色“小何”，放指定品牌区，不变形。明亮居家空间，自然光，阿里巴巴普惠体，直接生成带清晰中文文案成品。禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。
+
+English
+Use image 1 only as the product reference and image 2 only as the logo reference. Lock the exact misty blue-gray rounded rectangular thick yoga mat, fine leather-like surface, dark anti-slip underside, white carry strap, black adjuster, rolled form, proportions, colors and materials. Use only the black Chinese logo “小何” from image 2 in the specified brand area without distortion. Bright home interior, natural light, Alibaba PuHuiTi, finished image with clear Chinese copy. No extra mats, straps, redesign, garbled text, misspellings or dark tech background.
+
+逐张提示词
+
+主图 01 | 1024×1024 | 1:1
+
+中文 prompt
+仅参考输入图1产品和输入图2 logo。严格锁定雾蓝灰色长方形圆角加厚瑜伽垫、细腻皮纹表面、深色底部防滑纹理、白色绑带与黑色调节扣、卷筒结构、颜色比例和材质；logo只使用图2黑色“小何”，放指定品牌区，不变形。明亮居家空间，自然光，阿里巴巴普惠体，直接生成带清晰中文文案成品。禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。 明亮居家空间，自然光，真实生活感与克制商业质感结合。 生成电商主图，产品右侧完整铺开，左侧文字区，明亮客厅，一位女性自然做瑜伽或拉伸，底部痛点横幅。精确文字：小何；在家运动，别让地板拖了后腿；小何加厚防滑瑜伽垫；加厚支撑；防滑稳固；隔音减震；耐磨耐用；瑜伽、拉伸、核心训练，一张垫子铺出自己的运动区。 禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。
+
+English prompt
+Use image 1 only as the product reference and image 2 only as the logo reference. Lock the exact misty blue-gray rounded rectangular thick yoga mat, fine leather-like surface, dark anti-slip underside, white carry strap, black adjuster, rolled form, proportions, colors and materials. Use only the black Chinese logo “小何” from image 2 in the specified brand area without distortion. Bright home interior, natural light, Alibaba PuHuiTi, finished image with clear Chinese copy. No extra mats, straps, redesign, garbled text, misspellings or dark tech background. Bright home interior, natural light, realistic daily-life feeling with restrained commercial polish. Create a square ecommerce main image. The complete mat is unrolled on the right, with text on the left, in a bright living room. A woman naturally does yoga or stretching. Add a bottom pain-point banner. Render only: 小何; 在家运动，别让地板拖了后腿; 小何加厚防滑瑜伽垫; 加厚支撑; 防滑稳固; 隔音减震; 耐磨耐用; 瑜伽、拉伸、核心训练，一张垫子铺出自己的运动区. No extra mats, straps, redesign, garbled text, misspellings or dark tech background.
+
+详情页 01 | 1152×2688 | 竖版
+
+中文 prompt
+仅参考输入图1产品和输入图2 logo。严格锁定雾蓝灰色长方形圆角加厚瑜伽垫、细腻皮纹表面、深色底部防滑纹理、白色绑带与黑色调节扣、卷筒结构、颜色比例和材质；logo只使用图2黑色“小何”，放指定品牌区，不变形。明亮居家空间，自然光，阿里巴巴普惠体，直接生成带清晰中文文案成品。禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。 明亮居家空间，自然光，真实生活感与克制商业质感结合。 生成详情页第一屏，不要孤立海报。上方为居家训练场景，中部三个痛点模块，底部解决方案。精确文字：小何；在家练得再认真，也不该被地板打断；地板太硬，手肘膝盖容易痛；垫子太薄，支撑不足易晃动；垫子移位，分心影响动作表现；铺开小何加厚瑜伽垫，给居家训练留出稳定空间。 禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。
+
+English prompt
+Use image 1 only as the product reference and image 2 only as the logo reference. Lock the exact misty blue-gray rounded rectangular thick yoga mat, fine leather-like surface, dark anti-slip underside, white carry strap, black adjuster, rolled form, proportions, colors and materials. Use only the black Chinese logo “小何” from image 2 in the specified brand area without distortion. Bright home interior, natural light, Alibaba PuHuiTi, finished image with clear Chinese copy. No extra mats, straps, redesign, garbled text, misspellings or dark tech background. Bright home interior, natural light, realistic daily-life feeling with restrained commercial polish. Create the first vertical ecommerce detail-page screen, not a standalone poster. Use a home workout scene at the top, three pain-point modules in the middle, and a solution strip at the bottom. Render only: 小何; 在家练得再认真，也不该被地板打断; 地板太硬，手肘膝盖容易痛; 垫子太薄，支撑不足易晃动; 垫子移位，分心影响动作表现; 铺开小何加厚瑜伽垫，给居家训练留出稳定空间. No extra mats, straps, redesign, garbled text, misspellings or dark tech background.
+
+详情页 02 | 1152×2688 | 竖版
+
+中文 prompt
+仅参考输入图1产品和输入图2 logo。严格锁定雾蓝灰色长方形圆角加厚瑜伽垫、细腻皮纹表面、深色底部防滑纹理、白色绑带与黑色调节扣、卷筒结构、颜色比例和材质；logo只使用图2黑色“小何”，放指定品牌区，不变形。明亮居家空间，自然光，阿里巴巴普惠体，直接生成带清晰中文文案成品。禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。 明亮居家空间，自然光，真实生活感与克制商业质感结合。 生成详情页第二屏，展示人物脚掌、膝盖与垫面接触，加入侧边厚度和底部纹理特写，模块化展示加厚、防滑、隔音减震、耐磨。精确文字：小何；稳住脚下，动作才更放得开；加厚垫体｜为跪撑、拉伸和核心训练提供缓冲；细腻垫面｜接触更稳；底部防滑纹理｜减少训练过程中的滑动；适合瑜伽、普拉提、拉伸和居家健身。不要写具体厚度。 禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。
+
+English prompt
+Use image 1 only as the product reference and image 2 only as the logo reference. Lock the exact misty blue-gray rounded rectangular thick yoga mat, fine leather-like surface, dark anti-slip underside, white carry strap, black adjuster, rolled form, proportions, colors and materials. Use only the black Chinese logo “小何” from image 2 in the specified brand area without distortion. Bright home interior, natural light, Alibaba PuHuiTi, finished image with clear Chinese copy. No extra mats, straps, redesign, garbled text, misspellings or dark tech background. Bright home interior, natural light, realistic daily-life feeling with restrained commercial polish. Create screen 02 with realistic feet and knees contacting the mat, plus side-thickness and underside-texture macro details. Modularly show thick support, grip, noise reduction/cushioning and durability. Render only: 小何; 稳住脚下，动作才更放得开; 加厚垫体｜为跪撑、拉伸和核心训练提供缓冲; 细腻垫面｜接触更稳; 底部防滑纹理｜减少训练过程中的滑动; 适合瑜伽、普拉提、拉伸和居家健身. Do not show a specific thickness. No extra mats, straps, redesign, garbled text, misspellings or dark tech background.
+
+详情页 03 | 1152×2688 | 竖版
+
+中文 prompt
+仅参考输入图1产品和输入图2 logo。严格锁定雾蓝灰色长方形圆角加厚瑜伽垫、细腻皮纹表面、深色底部防滑纹理、白色绑带与黑色调节扣、卷筒结构、颜色比例和材质；logo只使用图2黑色“小何”，放指定品牌区，不变形。明亮居家空间，自然光，阿里巴巴普惠体，直接生成带清晰中文文案成品。禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。 明亮居家空间，自然光，真实生活感与克制商业质感结合。 生成详情页第三屏，完整产品加三个微距放大框，展示表面皮纹、加厚侧边、深色底纹、卷起收纳和白色绑带。精确文字：小何；每一寸纹理，都有它的用处；垫面纹理｜细腻触感，适合日常训练；加厚侧边｜垫体厚度清晰可见；底部纹路｜接触地面更稳定；卷起收纳｜搭配白色绑带，方便整理；具体材质与厚度以产品实物和说明书为准。 禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。
+
+English prompt
+Use image 1 only as the product reference and image 2 only as the logo reference. Lock the exact misty blue-gray rounded rectangular thick yoga mat, fine leather-like surface, dark anti-slip underside, white carry strap, black adjuster, rolled form, proportions, colors and materials. Use only the black Chinese logo “小何” from image 2 in the specified brand area without distortion. Bright home interior, natural light, Alibaba PuHuiTi, finished image with clear Chinese copy. No extra mats, straps, redesign, garbled text, misspellings or dark tech background. Bright home interior, natural light, realistic daily-life feeling with restrained commercial polish. Create screen 03 with the complete mat and three macro zoom panels showing surface texture, thick edge, dark underside texture, rolled storage and white strap. Render only: 小何; 每一寸纹理，都有它的用处; 垫面纹理｜细腻触感，适合日常训练; 加厚侧边｜垫体厚度清晰可见; 底部纹路｜接触地面更稳定; 卷起收纳｜搭配白色绑带，方便整理; 具体材质与厚度以产品实物和说明书为准. No extra mats, straps, redesign, garbled text, misspellings or dark tech background.
+
+详情页 04 | 1152×2688 | 竖版
+
+中文 prompt
+仅参考输入图1产品和输入图2 logo。严格锁定雾蓝灰色长方形圆角加厚瑜伽垫、细腻皮纹表面、深色底部防滑纹理、白色绑带与黑色调节扣、卷筒结构、颜色比例和材质；logo只使用图2黑色“小何”，放指定品牌区，不变形。明亮居家空间，自然光，阿里巴巴普惠体，直接生成带清晰中文文案成品。禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。 明亮居家空间，自然光，真实生活感与克制商业质感结合。 生成详情页第四屏，四个真实居家场景：瑜伽、普拉提、拉伸、基础健身，底部展示卷起绑好靠墙收纳。精确文字：小何；今天练什么，垫子都能接住；瑜伽｜舒展身体；普拉提｜支撑核心训练；拉伸｜居家放松更自在；基础健身｜俯卧撑、平板支撑都能用；卷起绑好，靠墙收纳。 禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。
+
+English prompt
+Use image 1 only as the product reference and image 2 only as the logo reference. Lock the exact misty blue-gray rounded rectangular thick yoga mat, fine leather-like surface, dark anti-slip underside, white carry strap, black adjuster, rolled form, proportions, colors and materials. Use only the black Chinese logo “小何” from image 2 in the specified brand area without distortion. Bright home interior, natural light, Alibaba PuHuiTi, finished image with clear Chinese copy. No extra mats, straps, redesign, garbled text, misspellings or dark tech background. Bright home interior, natural light, realistic daily-life feeling with restrained commercial polish. Create screen 04 with four realistic home scenes: yoga, Pilates, stretching and beginner strength training. Show the mat rolled and strapped against a wall at the bottom. Render only: 小何; 今天练什么，垫子都能接住; 瑜伽｜舒展身体; 普拉提｜支撑核心训练; 拉伸｜居家放松更自在; 基础健身｜俯卧撑、平板支撑都能用; 卷起绑好，靠墙收纳. No extra mats, straps, redesign, garbled text, misspellings or dark tech background.
+
+详情页 05 | 1152×2688 | 竖版
+
+中文 prompt
+仅参考输入图1产品和输入图2 logo。严格锁定雾蓝灰色长方形圆角加厚瑜伽垫、细腻皮纹表面、深色底部防滑纹理、白色绑带与黑色调节扣、卷筒结构、颜色比例和材质；logo只使用图2黑色“小何”，放指定品牌区，不变形。明亮居家空间，自然光，阿里巴巴普惠体，直接生成带清晰中文文案成品。禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。 明亮居家空间，自然光，真实生活感与克制商业质感结合。 生成详情页第五屏，白底或浅灰背景，完整铺开与卷起状态并列，展示规格和购买收束。精确文字：小何；一张垫子，搭好你的居家运动区；产品名称｜小何加厚防滑瑜伽垫；适用人群｜瑜伽初学者、居家健身人群、拉伸训练人群；配件｜白色收纳绑带；尺寸｜建议参考 1830×800mm；厚度｜建议参考 10mm；颜色｜雾蓝灰；防滑｜减震｜隔音｜耐磨；从第一次铺开，到每一次坚持，小何陪你稳稳练下去。 禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。
+
+English prompt
+Use image 1 only as the product reference and image 2 only as the logo reference. Lock the exact misty blue-gray rounded rectangular thick yoga mat, fine leather-like surface, dark anti-slip underside, white carry strap, black adjuster, rolled form, proportions, colors and materials. Use only the black Chinese logo “小何” from image 2 in the specified brand area without distortion. Bright home interior, natural light, Alibaba PuHuiTi, finished image with clear Chinese copy. No extra mats, straps, redesign, garbled text, misspellings or dark tech background. Bright home interior, natural light, realistic daily-life feeling with restrained commercial polish. Create screen 05 on a white or pale-gray background, showing the full unrolled and rolled mat side by side with specifications and a closing purchase message. Render only: 小何; 一张垫子，搭好你的居家运动区; 产品名称｜小何加厚防滑瑜伽垫; 适用人群｜瑜伽初学者、居家健身人群、拉伸训练人群; 配件｜白色收纳绑带; 尺寸｜建议参考 1830×800mm; 厚度｜建议参考 10mm; 颜色｜雾蓝灰; 防滑｜减震｜隔音｜耐磨; 从第一次铺开，到每一次坚持，小何陪你稳稳练下去. No extra mats, straps, redesign, garbled text, misspellings or dark tech background.
+
+横版封面 | 1920×1088 | 约16:9
+
+中文 prompt
+仅参考输入图1产品和输入图2 logo。严格锁定雾蓝灰色长方形圆角加厚瑜伽垫、细腻皮纹表面、深色底部防滑纹理、白色绑带与黑色调节扣、卷筒结构、颜色比例和材质；logo只使用图2黑色“小何”，放指定品牌区，不变形。明亮居家空间，自然光，阿里巴巴普惠体，直接生成带清晰中文文案成品。禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。 明亮居家空间，自然光，真实生活感与克制商业质感结合。 生成横版电商封面，产品完整铺开和卷起状态在右侧，左侧文字区，明亮客厅，人物自然运动。精确文字：小何；在家运动，别让地板拖了后腿；小何加厚防滑瑜伽垫；防滑稳固｜减震缓冲｜居家健身｜初学者适用。 禁止额外瑜伽垫、额外绑带、产品改款、乱码、错别字、深色科技背景。
+
+English prompt
+Use image 1 only as the product reference and image 2 only as the logo reference. Lock the exact misty blue-gray rounded rectangular thick yoga mat, fine leather-like surface, dark anti-slip underside, white carry strap, black adjuster, rolled form, proportions, colors and materials. Use only the black Chinese logo “小何” from image 2 in the specified brand area without distortion. Bright home interior, natural light, Alibaba PuHuiTi, finished image with clear Chinese copy. No extra mats, straps, redesign, garbled text, misspellings or dark tech background. Bright home interior, natural light, realistic daily-life feeling with restrained commercial polish. Create a horizontal ecommerce cover at 1920x1088. Place the full unrolled and rolled mat on the right, text on the left, in a bright living room with natural exercise. Render only: 小何; 在家运动，别让地板拖了后腿; 小何加厚防滑瑜伽垫; 防滑稳固｜减震缓冲｜居家健身｜初学者适用. No extra mats, straps, redesign, garbled text, misspellings or dark tech background.
+
+参数说明：1830×800mm 与 10mm 为方案确认的竞品参考值，正式发布前仍应以产品实测或说明书为准。

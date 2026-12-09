@@ -1,0 +1,95 @@
+小何家用冰点脱毛仪｜实际API双语生图提示词
+
+产品：小何家用冰点脱毛仪 | 模型：gpt-image-2 | 生成方式：image-edit | 成品均带中文文案与品牌Logo
+
+统一产品锁定规则 / Product Lock
+
+中文：仅参考提供的产品图确认产品身份。严格保持白色圆润手持机身、冰蓝色半透明接触头、正面单个圆形按键、独立白色充电/收纳底座的形状、比例、颜色、方向、接缝和材质。Logo仅使用提供的黑色“小何”Logo，不重绘、不变形、不替换，不新增品牌。所有指定中文必须准确呈现，不得出现乱码或额外文字。
+
+English: Use the supplied product image as the only source of product identity. Preserve the exact white rounded handheld body, translucent ice-blue treatment head, single circular front button, and separate white charging/storage base, including proportions, colors, orientation, seams, geometry and materials. Use only the supplied black Chinese logo “小何”; do not redraw, distort, replace or add any brand. Render all specified Simplified Chinese exactly, with no gibberish or extra text.
+
+统一负面约束 / Negative Constraints
+
+中文：不得改造产品、增加设备或底座、改变冰蓝头部和按键、虚构内部结构、出现永久脱毛/医疗级/保证效果等宣传、错别字、乱码、水印、额外文字、不安全身体部位或夸张摆拍。
+
+English: No product redesign, extra device or base, altered blue head or button, invented internal parts, permanent hair-removal or medical/guaranteed claims, misspelled Chinese, gibberish, watermark, extra text, unsafe body areas or exaggerated beauty-poster posing.
+
+主图-01｜1024x1024 / 1:1
+
+中文提示词 / Chinese prompt
+
+品牌小何；标题“小何家用冰点脱毛仪”；副标题“在家护理，不必总往美容院跑”；标签“IPL脉冲光”“5档能量”“冰感接触”；底部文案“把护理时间，留给自己的生活。”。白色明亮居家浴室场景，产品与底座右侧大图，左侧信息区，成品电商主图。
+
+English prompt
+
+Brand 小何; headline “小何家用冰点脱毛仪”; subtitle “在家护理，不必总往美容院跑”; tags “IPL脉冲光”, “5档能量”, “冰感接触”; footer “把护理时间，留给自己的生活。” Bright white home bathroom, exact product and base large on the right, information area on the left, finished ecommerce main image.
+
+详情页-01｜1152x2688 / 9:16
+
+中文提示词 / Chinese prompt
+
+品牌小何；标题“想保持清爽，不必总往美容院跑”；依次展示“频繁处理，日常安排容易被打断”“去店护理，时间和地点不够自由”“在家护理，又担心操作复杂”；底部承接“小何家用冰点脱毛仪，把护理安排在自己的时间里”。真实卧室/梳妆台生活场景，三段痛点模块，底部产品收束。
+
+English prompt
+
+Brand 小何; headline “想保持清爽，不必总往美容院跑”; show three pain-point modules: “频繁处理，日常安排容易被打断”, “去店护理，时间和地点不够自由”, “在家护理，又担心操作复杂”; closing “小何家用冰点脱毛仪，把护理安排在自己的时间里”. Real bedroom/vanity lifestyle scene, three modules, product closing section.
+
+详情页-02｜1152x2688 / 9:16
+
+中文提示词 / Chinese prompt
+
+标题“接触肌肤的那一刻，先感受到清凉”；文案“冰感接触｜减少护理时的燥热感”“贴合使用｜接触位置更清楚”“家用护理｜在熟悉的空间完成”。白色与浅冰蓝布局，女性自然在小腿安全部位使用，产品大特写和接触头微距，不要夸张冰霜。
+
+English prompt
+
+Headline “接触肌肤的那一刻，先感受到清凉”; copy “冰感接触｜减少护理时的燥热感”, “贴合使用｜接触位置更清楚”, “家用护理｜在熟悉的空间完成”. White and pale ice-blue layout, woman naturally using it on a safe lower-leg area, product hero and contact-head macro, no exaggerated frost.
+
+详情页-03｜1152x2688 / 9:16
+
+中文提示词 / Chinese prompt
+
+标题“每个接触细节，都看得见”；标注“冰蓝透明头部｜产品接触区域”“圆形按键｜机身正面操作区域”“圆润机身｜手持使用更自然”“独立底座｜使用后顺手收纳”。白底模块化结构拆解，细线准确指向对应部位。
+
+English prompt
+
+Headline “每个接触细节，都看得见”; labels “冰蓝透明头部｜产品接触区域”, “圆形按键｜机身正面操作区域”, “圆润机身｜手持使用更自然”, “独立底座｜使用后顺手收纳”. White modular structure inspection with thin callout lines anchored to the correct parts.
+
+详情页-04｜1152x2688 / 9:16
+
+中文提示词 / Chinese prompt
+
+标题“拿起、贴合，完成日常护理”；四步“01 清洁肌肤”“02 打开设备”“03 贴合护理区域”“04 使用后放回底座”。同一女性、同一产品、四个自然小场景，手部结构准确，展示小腿安全使用范围。
+
+English prompt
+
+Headline “拿起、贴合，完成日常护理”; four steps “01 清洁肌肤”, “02 打开设备”, “03 贴合护理区域”, “04 使用后放回底座”. The same woman and exact product in four natural scenes, anatomically correct hands, safe lower-leg use.
+
+详情页-05｜1152x2688 / 9:16
+
+中文提示词 / Chinese prompt
+
+标题“参数看清楚，使用更安心”；参数：产品名称｜小何家用冰点脱毛仪；光源类型｜IPL脉冲光；能量档位｜5档；闪光次数｜约30万至99.9万次；适用部位｜四肢、腋下、比基尼区域；接触方式｜冰感接触 / 接触冷却；供电方式｜有线适配器供电；出光窗口｜约3至4cm²；重量｜约310g；尺寸｜80×35×150mm。底部“把日常护理，变成自己的小习惯”。
+
+English prompt
+
+Headline “参数看清楚，使用更安心”; parameter table: “产品名称｜小何家用冰点脱毛仪”; “光源类型｜IPL脉冲光”; “能量档位｜5档”; “闪光次数｜约30万至99.9万次”; “适用部位｜四肢、腋下、比基尼区域”; “接触方式｜冰感接触 / 接触冷却”; “供电方式｜有线适配器供电”; “出光窗口｜约3至4cm²”; “重量｜约310g”; “尺寸｜80×35×150mm”. Footer “把日常护理，变成自己的小习惯”。
+
+横版封面｜1920x1088 / 16:9
+
+中文提示词 / Chinese prompt
+
+品牌小何；标题“在家护理，不必总往美容院跑”；产品名“小何家用冰点脱毛仪”；标签“IPL脉冲光”“5档能量”“冰感接触”。明亮白色居家窗光，产品与底座位于右侧，左侧留出整洁文字区，完成可用电商封面。
+
+English prompt
+
+Brand 小何; headline “在家护理，不必总往美容院跑”; product name “小何家用冰点脱毛仪”; tags “IPL脉冲光”, “5档能量”, “冰感接触”. Bright white home window light, exact product and base on the right, clean text area on the left, finished ecommerce cover.
+
+接口参数 / API Parameters
+
+model: gpt-image-2
+endpoint: https://77.token6688.com/v1/images/generations
+mode: image-edit
+n: 1
+response_format: url
+参考图：产品图 + Logo图（作为 images 输入）
+主图尺寸：1024x1024；详情页：1152x2688；封面：1920x1088

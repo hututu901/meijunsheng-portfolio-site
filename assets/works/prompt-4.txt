@@ -1,0 +1,110 @@
+小何料理机
+
+实际提交给 API 的双语生图提示词
+
+主图 1 张 · 详情页 8 张 · 横版封面 1 张
+
+接口参数
+Model: gpt-image-2 | mode: image-edit | response_format: url | Image 1 = 产品图 | Image 2 = logo 图
+
+统一硬约束
+
+中文产品锁定
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。
+
+English product lock
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand.
+
+中文视觉与负面约束
+明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English style and negative constraints
+Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+逐张实际 API Prompt
+
+主图 01  |  1024×1024 | 1:1
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成电商主图，产品位于右侧，左侧文字区，少量水果和辅食食材，底部痛点横幅。精确文字：小何；一小杯现做，比将就更适合家里；多功能小型加热料理机；600ml小容量；500W；支持加热；婴幼儿辅食；预约；保温；自动清洗；榨汁；搅拌；早餐、辅食、热饮，一台小机器少占台面。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create a finished ecommerce main image. Place the product on the right and reserve a text area on the left. Add a small amount of fruit and baby-food ingredients and a bottom pain-point banner. Render only: 小何; 一小杯现做，比将就更适合家里; 多功能小型加热料理机; 600ml小容量; 500W; 支持加热; 婴幼儿辅食; 预约; 保温; 自动清洗; 榨汁; 搅拌; 早餐、辅食、热饮，一台小机器少占台面. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+详情页 01  |  1152×2688 | 竖版
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成详情页第一屏，不要孤立海报。上半部为家长在厨房准备早餐，产品在台面右侧；中部三个痛点模块；底部解决方案条幅。精确文字：小何；每天想吃得新鲜一点，却总嫌麻烦？；早餐想喝热饮，准备起来太费时间；水果想现打，总要换好几样工具；宝宝辅食想做细，少量制作也不方便；小何料理机，把日常做得更简单。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create the first finished vertical ecommerce detail-page screen, not a standalone poster. Upper half: a realistic parent preparing breakfast, with the exact appliance visible on the right. Middle: three separated pain-point modules. Bottom: a Xiaohe solution strip. Render only: 小何; 每天想吃得新鲜一点，却总嫌麻烦？; 早餐想喝热饮，准备起来太费时间; 水果想现打，总要换好几样工具; 宝宝辅食想做细，少量制作也不方便; 小何料理机，把日常做得更简单. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+详情页 02  |  1152×2688 | 竖版
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成详情页第二屏，展示一小份热蔬菜泥或热饮，突出600ml小容量和支持加热，中心产品加模块化信息。精确文字：小何；少量现做，刚好够一餐；600ml小容量；支持加热；早餐热饮；婴幼儿辅食；小份量制作，减少浪费；现做现吃，日常更顺手。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create the second screen of the same ecommerce detail-page system. Show the exact appliance making a small portion of warm vegetable puree or a hot drink. Emphasize 600ml small capacity and heating support with modular information. Render only: 小何; 少量现做，刚好够一餐; 600ml小容量; 支持加热; 早餐热饮; 婴幼儿辅食; 小份量制作，减少浪费; 现做现吃，日常更顺手. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+详情页 03  |  1152×2688 | 竖版
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成详情页第三屏，透明杯体、杯盖、把手和银色旋钮大幅局部特写，使用线性标注。精确文字：小何；看得见，才更放心；透明杯体｜食材状态清楚可见；杯盖结构｜覆盖杯口，减少飞溅；把手设计｜端取倒出更直观；从放入食材，到倒出成品，每一步都看得见。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create the third screen of the same detail-page system. Use large macro details of the transparent jar, lid, handle and silver knob with clean linear callouts. Render only: 小何; 看得见，才更放心; 透明杯体｜食材状态清楚可见; 杯盖结构｜覆盖杯口，减少飞溅; 把手设计｜端取倒出更直观; 从放入食材，到倒出成品，每一步都看得见. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+详情页 04  |  1152×2688 | 竖版
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成详情页第四屏，展示真实四叶刀头结构、透明杯底和旋钮控制，使用产品局部特写和简洁标注，不做夸张爆炸图。精确文字：小何；让食材充分混合，口感更容易掌握；四叶刀头结构；旋钮控制；透明杯底；刀头材质以产品实物和说明书为准。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create the fourth screen of the same detail-page system. Show the real four-blade cutter structure, transparent jar bottom and knob control with concise callouts; do not create an exaggerated exploded diagram. Render only: 小何; 让食材充分混合，口感更容易掌握; 四叶刀头结构; 旋钮控制; 透明杯底; 刀头材质以产品实物和说明书为准. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+详情页 05  |  1152×2688 | 竖版
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成详情页第五屏，采用四步纵向流程模块，展示真实手部操作：预约准备、加热搅拌、保温享用、自动清洗。精确文字：小何；把复杂留给机器，把时间留给自己；01 预约准备；02 加热搅拌；03 保温享用；04 自动清洗；日常料理，少一点复杂步骤。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create the fifth screen of the same detail-page system. Use a four-step vertical workflow with realistic hands: schedule preparation, heating and blending, keep warm, automatic cleaning. Render only: 小何; 把复杂留给机器，把时间留给自己; 01 预约准备; 02 加热搅拌; 03 保温享用; 04 自动清洗; 日常料理，少一点复杂步骤. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+详情页 06  |  1152×2688 | 竖版
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成详情页第六屏，采用早餐热饮、下午果汁、少量辅食、日常搅拌四个真实家庭场景模块，保持同款产品。精确文字：小何；家里不同人的一餐，都能照顾到；早餐热饮；下午果汁；少量辅食；日常搅拌。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create the sixth screen of the same detail-page system. Use four realistic home-life modules: breakfast hot drink, afternoon juice, small-batch baby food and everyday blending. Keep the exact same appliance in every module. Render only: 小何; 家里不同人的一餐，都能照顾到; 早餐热饮; 下午果汁; 少量辅食; 日常搅拌. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+详情页 07  |  1152×2688 | 竖版
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成详情页第七屏，白底或浅灰底，产品正面和侧面，上方产品图，下方参数表，尺寸线不穿过产品。精确文字：小何；规格看清楚，买回家才合适；容量 600ml；额定功率 500W；支持加热；支持预约；支持保温；支持自动清洗；支持婴幼儿辅食；电源规格以产品铭牌为准；产品尺寸以实物测量为准。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create the seventh screen of the same detail-page system. Use a white or pale-gray background, front and side product views, product images above and a clean specification table below; dimension lines must not cross the product. Render only: 小何; 规格看清楚，买回家才合适; 容量 600ml; 额定功率 500W; 支持加热; 支持预约; 支持保温; 支持自动清洗; 支持婴幼儿辅食; 电源规格以产品铭牌为准; 产品尺寸以实物测量为准. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+详情页 08  |  1152×2688 | 竖版
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成详情页第八屏，浅色厨房台面，完整产品居中偏下，品牌和核心理由收束。精确文字：小何；每天想吃的新鲜，现在顺手就能做；小容量；支持加热；多种日常料理；透明杯体；预约；保温；自动清洗；小何多功能小型加热料理机。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create the eighth screen of the same detail-page system. Use a clean light kitchen counter with the complete appliance centered slightly below the middle. Close with brand and purchase reasons. Render only: 小何; 每天想吃的新鲜，现在顺手就能做; 小容量; 支持加热; 多种日常料理; 透明杯体; 预约; 保温; 自动清洗; 小何多功能小型加热料理机. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+横版封面  |  1920×1088 | 约16:9
+
+中文 prompt
+仅参考输入产品图中的料理机本体和输入logo图。严格锁定同款：白色机身、透明高杯体、右侧透明把手、白色杯盖、透明杯口、银色圆形前旋钮、底部银色饰圈、底部支脚、杯体与机身比例、把手方向、杯盖结构、材质和颜色完全一致。品牌只使用logo图中的黑色“小何”字标，放在指定品牌区，不变形、不重绘、不添加其他品牌。 明亮暖白家庭厨房，浅灰台面，自然日光，低饱和薄荷绿与橙色食材点缀，真实生活感与克制商业质感结合。使用阿里巴巴普惠体，直接生成带文字成品，中文清晰、完整、无错别字。 生成横版电商封面，产品在右侧，左侧文字区，明亮暖白厨房。精确文字：小何；一小杯现做，比将就更适合家里；多功能小型加热料理机；榨汁 · 搅拌 · 婴幼儿辅食 · 支持加热。 禁止豆浆、额外料理机、额外杯体、产品改款、把手方向改变、透明材质变色、虚假参数、虚假认证、乱码、错别字、水印、深色科技背景、黑色上半部分。
+
+English prompt
+Use only the supplied appliance image and supplied logo image as references. Lock the exact same product: white base, tall transparent jar, right-side transparent handle, white lid, clear top cap, silver circular front knob, silver bottom ring, small feet, exact proportions, handle direction, lid structure, materials and colors. Use only the black Chinese logo “小何” from the logo image in the specified brand area; do not distort or redraw it and add no other brand. Bright warm-white home kitchen, pale gray countertop, natural daylight, low-saturation mint and orange ingredient accents, realistic daily-life feeling with restrained commercial polish. Use Alibaba PuHuiTi. Generate a finished image with clear, complete Chinese text and no misspellings. Create a horizontal ecommerce cover. Place the product on the right and reserve a large text area on the left. Bright warm-white kitchen. Render only: 小何; 一小杯现做，比将就更适合家里; 多功能小型加热料理机; 榨汁 · 搅拌 · 婴幼儿辅食 · 支持加热. No soy milk, no extra appliance, no extra jar, no redesign, no changed handle direction, no changed transparent material, no invented specifications, certifications, garbled text, misspellings, watermark, dark tech background or dark upper half.
+
+参数备注
+
+已确认：600ml、500W、支持加热、婴幼儿辅食、预约、保温、自动清洗；不支持豆浆。刀头材质、电源规格和产品实际尺寸未获得官方资料，成品提示词没有把竞品参考值写成已确认参数。
+
+竞品参考值仅供内部审核：4叶刀头、220V~50Hz、约190×160×300mm；商业发布前应以产品铭牌、说明书和实物测量为准。

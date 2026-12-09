@@ -121,17 +121,55 @@ const entries={
  'prompt-sample':'<p class="eyebrow">提示词示例 · 根据本项目创作要求整理</p><h2>自然转身，回到镜头前。</h2><p>9:16 竖屏，延续参考图中的人物外貌、服装与工作室布局。人物坐在椅子上工作，像听到熟悉的人打招呼，先自然转头，再随转椅转身看向镜头，表情放松，嘴角轻微上扬。镜头平稳向前推进，最终形成中心偏右的半身构图。动作保持日常速度，房间、桌面物品、屏幕内容与光影连续稳定。</p><p>控制重点：人物一致性、表情幅度、动作速度、空间连续性。</p>'
 };
 
-function openDialog(kind){if(current>=0)settle(current,version);detailContent.innerHTML=entries[kind]||entries.prompt;detail.showModal();detail.scrollTop=0;}
+function openDialog(kind){detail.dataset.kind='profile';if(current>=0)settle(current,version);detailContent.innerHTML=entries[kind]||entries.prompt;detail.showModal();detail.scrollTop=0;}
 document.querySelectorAll('[data-dialog]').forEach(b=>b.addEventListener('click',()=>openDialog(b.dataset.dialog)));
 document.querySelector('#close-dialog').addEventListener('click',()=>detail.close());
-detail.addEventListener('close',()=>{detail.querySelectorAll('video').forEach(v=>v.pause());});
+detail.addEventListener('close',()=>{workRequest?.abort();workRequest=null;detail.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});});
 detail.addEventListener('click',async e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close();}if(e.target.closest('#copy-phone'))await copyContact(false);if(e.target.closest('#copy-profile'))await copyContact(true);});
 const descriptions={image:'用 AI 探索产品、人物与场景的视觉表达。',video:'用 AI 将创意转化为动态影像与叙事。',text:'将创作意图拆解为可执行的生成描述。'};
 const labels={image:'图片作品',video:'视频作品',text:'提示词'};
 const work=document.querySelector('#work-content'),track=document.querySelector('#cover-track');
-function renderWork(type){filter=type;document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===type;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;});work.setAttribute('aria-labelledby','tab-'+type);document.querySelector('#work-description').textContent=descriptions[type];track.replaceChildren();
+let workRequest=null;
+async function openWork(item,type){
+ workRequest?.abort();workRequest=new AbortController();const request=workRequest;
+ window.portfolioSound?.cancel();if(current>=0)settle(current,version);
+ detail.dataset.kind=type;detailContent.replaceChildren();
+ const heading=document.createElement('h2');heading.textContent=item.title||labels[type];detailContent.append(heading);
+ if(!detail.open)detail.showModal();detail.scrollTop=0;
+ if(type==='text'){
+  const body=document.createElement('p');body.className='prompt-body';body.textContent='正在加载提示词…';detailContent.append(body);
+  try{
+   let text=item.text;
+   if(!text){const response=await fetch(item.src,{signal:request.signal});if(!response.ok)throw Error('load');text=await response.text();}
+   if(request.signal.aborted||workRequest!==request||!detail.open)return;
+   body.textContent=text;
+   const copy=document.createElement('button');copy.className='primary copy-prompt';copy.textContent='复制提示词';
+   const status=document.createElement('p');status.className='work-status';status.setAttribute('role','status');
+   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);status.textContent='提示词已复制';}catch{status.textContent='请长按正文选择并复制。';}});
+   detailContent.append(copy,status);
+  }catch(error){if(request.signal.aborted)return;body.textContent='暂时未能加载提示词，请重试。';const retry=document.createElement('button');retry.className='primary';retry.textContent='重新加载';retry.addEventListener('click',()=>void openWork(item,type));detailContent.append(retry);}
+ }else{
+  const media=document.createElement(type==='video'?'video':'img');media.className='work-media';
+  const status=document.createElement('p');status.className='work-status';status.setAttribute('role','status');
+  if(type==='video'){media.controls=true;media.playsInline=true;media.preload='metadata';media.poster=item.cover;media.setAttribute('playsinline','');}
+  else{media.alt=item.title||labels[type];media.decoding='async';status.textContent='正在加载原图…';media.onload=()=>{status.textContent='';};}
+  media.onerror=()=>{status.textContent='作品加载失败，请关闭后重试，或打开原文件。';};media.src=item.src||item.cover;
+  const original=document.createElement('a');original.className='original-work';original.href=media.src;original.target='_blank';original.rel='noopener';original.textContent=type==='video'?'打开原视频 ↗':'查看原图 ↗';
+  detailContent.append(original,status,media);
+ }
+}
+function renderWork(type){
+ filter=type;document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===type;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;});work.setAttribute('aria-labelledby','tab-'+type);document.querySelector('#work-description').textContent=descriptions[type];track.replaceChildren();
  const items=window.PORTFOLIO?.[type]||[];
- for(let i=0;i<5;i++){const item=items[i]||{},card=document.createElement(item.cover?'button':'div');card.className='cover'+(item.cover?'':' empty');if(item.cover){const img=new Image();img.src=item.cover;img.alt=item.title||labels[type]+' '+(i+1);card.append(img);card.setAttribute('aria-label','查看'+img.alt);card.addEventListener('click',()=>{detailContent.replaceChildren();const h=document.createElement('h2');h.textContent=item.title||labels[type];detailContent.append(h);if(type==='text'){const body=document.createElement('p');body.className='prompt-body';body.textContent=item.text||'';detailContent.append(body);}else{const media=document.createElement(type==='video'?'video':'img');media.src=item.src||item.cover;if(type==='video'){media.controls=true;media.playsInline=true;media.poster=item.cover;}else media.alt=item.title||labels[type];detailContent.append(media);}detail.showModal();detail.scrollTop=0;});}else{card.setAttribute('role','img');card.setAttribute('aria-label',labels[type]+'预留封面 '+(i+1));const number=document.createElement('span');number.className='slot-number';number.textContent=String(i+1).padStart(2,'0');const label=document.createElement('span');label.className='slot-label';label.textContent=labels[type];const note=document.createElement('small');note.textContent='待更新';label.append(note);card.append(number,label);}track.append(card);}
+ for(let i=0;i<Math.max(5,items.length);i++){
+  const item=items[i]||{},card=document.createElement(item.cover?'button':'div');card.className='cover'+(item.cover?'':' empty');
+  if(item.cover){
+   const img=new Image();img.loading='lazy';img.decoding='async';img.src=item.cover;img.alt=item.title||labels[type]+' '+(i+1);card.append(img);card.setAttribute('aria-label','查看'+img.alt);card.addEventListener('click',()=>void openWork(item,type));
+  }else{
+   card.setAttribute('role','img');card.setAttribute('aria-label',labels[type]+'预留封面 '+(i+1));const number=document.createElement('span');number.className='slot-number';number.textContent=String(i+1).padStart(2,'0');const label=document.createElement('span');label.className='slot-label';label.textContent=labels[type];const note=document.createElement('small');note.textContent='待更新';label.append(note);card.append(number,label);
+  }
+  track.append(card);
+ }
  track.scrollLeft=0;
 }
 async function changeFilter(type){if(type===filter)return;window.portfolioSound?.cancel();const token=++filterVersion;work.classList.add('changing');if(!reduced.matches)await new Promise(r=>setTimeout(r,130));if(token!==filterVersion)return;renderWork(type);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token===filterVersion){work.classList.remove('changing');animateEntry(document.querySelector('#work-description'));animateCovers(120);}}));}

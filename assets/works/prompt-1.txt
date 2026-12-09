@@ -1,0 +1,114 @@
+小何家316不锈钢保温杯｜最终版双语生图提示词
+
+产品：316不锈钢保温杯｜容量：600ml｜品牌：小何家｜用途：电商主图、详情页、横版封面
+
+统一锁定约束 / Global Lock
+
+中文：仅参考提供的产品白底图和四视图+细节图确认产品身份。严格保持白色圆柱形杯身、白色旋拧杯盖、杯盖下方细黑色分界线、底部白色装饰圈、哑光或低反射表面、原有比例和结构。使用提供的“小何家”Logo原图，不重绘、不变形、不替换、不镜像。所有指定中文必须准确呈现，不得出现乱码、错别字或额外文字。
+
+English: Use only the supplied product photo and four-view detail sheet as the product identity reference. Preserve the exact white cylindrical body, white screw-on cap, thin dark seam below the cap, rounded white bottom ring, matte or low-reflective finish, original proportions and geometry. Use the supplied “小何家” logo exactly; do not redraw, distort, replace or mirror it. Render all specified Chinese text accurately, with no gibberish, misspellings or extra text.
+
+统一负面约束 / Negative Prompt
+
+中文：不要改造杯体，不要增加提手、吸管、按键、显示屏、纹理或配件，不要改变杯盖和底圈，不要多个杯子，不要虚构内胆结构，不要未经确认的认证和绝对化保温承诺，不要乱码、错别字、水印、额外品牌或文字，不要过度摆拍。
+
+English: No redesign, handle, straw, button, screen, pattern or accessory; do not change the cap or bottom ring; no duplicate cups; do not invent inner construction, certifications or absolute insulation claims; no gibberish, misspellings, watermark, extra brand or text, or exaggerated posing.
+
+主图-01｜1024x1024, 1:1
+
+中文提示词 / Chinese prompt
+
+白色明亮居家桌面场景，产品和Logo清晰，杯体位于右侧偏中并保持完整，左侧信息区。精确呈现品牌“小何家”、产品名“316不锈钢保温杯”、主标题“一杯冷热，通勤办公都顺手”、副标题“600ml容量，办公室、车内、日常出行随手带上”、标签“316不锈钢”“600ml容量”“冷热皆宜”。不要加入未确认时长、认证或防漏承诺。
+
+英文提示词 / English prompt
+
+Bright white home tabletop scene, exact product and logo, complete cup on the center-right, information area on the left. Render exactly: brand “小何家”, product name “316不锈钢保温杯”, headline “一杯冷热，通勤办公都顺手”, subtitle “600ml容量，办公室、车内、日常出行随手带上”, tags “316不锈钢”, “600ml容量”, “冷热皆宜”. No unconfirmed duration, certification or leak-proof claim.
+
+详情页-01｜1152x2688, 9:16
+
+中文提示词 / Chinese prompt
+
+真实通勤与办公生活场景，标题“日常带水，不必反复将就”。展示三组痛点模块：“普通水杯容量小，频繁接水”“冷热饮携带不方便”“杯子放在桌上，也要好看顺手”。底部承接“小何家316不锈钢保温杯｜600ml，随手带上这一杯”。品牌Logo左上，产品准确出现，不新增结构。
+
+英文提示词 / English prompt
+
+Real commuting and office lifestyle scenes. Headline “日常带水，不必反复将就”. Show three pain-point modules exactly: “普通水杯容量小，频繁接水”, “冷热饮携带不方便”, “杯子放在桌上，也要好看顺手”. Closing “小何家316不锈钢保温杯｜600ml，随手带上这一杯”. Logo upper-left, exact product, no invented structure.
+
+详情页-02｜1152x2688, 9:16
+
+中文提示词 / Chinese prompt
+
+白底与浅灰银色高级材质页，标题“316不锈钢，装下每天的冷热”。展示杯身哑光表面、杯盖分界线和底部装饰圈的微距细节，标签“316不锈钢”“白色哑光质感”“冷热皆宜”。不要展示虚构内胆剖面，不要写食品级或检测认证。
+
+英文提示词 / English prompt
+
+Premium white and pale silver material page. Headline “316不锈钢，装下每天的冷热”. Show macro details of the matte body, cap seam and bottom ring. Labels exactly “316不锈钢”, “白色哑光质感”, “冷热皆宜”. No invented inner cutaway, food-grade claim or certification.
+
+详情页-03｜1152x2688, 9:16
+
+中文提示词 / Chinese prompt
+
+容量与日常饮水场景，标题“600ml，日常一杯刚刚好”。产品与透明水线、办公桌和通勤包形成对照，精确呈现“600ml容量”“减少频繁接水”“办公室、车内、日常出行”。不夸大为全天饮水量，不增加其他容量。
+
+英文提示词 / English prompt
+
+Capacity and daily hydration scene. Headline “600ml，日常一杯刚刚好”. Exact product with a subtle water-level cue, office desk and commute bag. Render exactly “600ml容量”, “减少频繁接水”, “办公室、车内、日常出行”. Do not claim it covers all-day hydration and do not add another capacity.
+
+详情页-04｜1152x2688, 9:16
+
+中文提示词 / Chinese prompt
+
+真实生活场景页，标题“从办公桌，到车里，随手带走”。三组场景说明“办公室｜放在手边随时喝”“车内｜杯身竖直放置更安心”“通勤｜简约外观男女都适合”。车载只表达场景，不写适配所有车型；产品杯底和外观保持一致。
+
+英文提示词 / English prompt
+
+Real lifestyle page. Headline “从办公桌，到车里，随手带走”. Three captions exactly: “办公室｜放在手边随时喝”, “车内｜杯身竖直放置更安心”, “通勤｜简约外观男女都适合”. Show car use as a scene only, no all-vehicle compatibility claim; preserve exact product.
+
+详情页-05｜1152x2688, 9:16
+
+中文提示词 / Chinese prompt
+
+杯盖与携带细节页，标题“旋拧杯盖，细节看得见”。展示杯盖、杯身分界线和底部装饰圈的清晰产品特写，标签“旋拧式杯盖”“杯身结构简洁”“拿取更顺手”。除非参考资料明确，不要写防漏、密封圈或包内携带。
+
+英文提示词 / English prompt
+
+Cap and carry-detail page. Headline “旋拧杯盖，细节看得见”. Show clear product close-ups of cap, body seam and bottom ring. Exact labels “旋拧式杯盖”, “杯身结构简洁”, “拿取更顺手”. Do not claim leak-proof, sealing ring or bag-safe carry unless supported by reference materials.
+
+详情页-06｜1152x2688, 9:16
+
+中文提示词 / Chinese prompt
+
+参数信息页，标题“参数清楚，选择更安心”。参数表精确呈现：“容量｜600ml”“材质｜316不锈钢”“颜色｜白色”“尺寸｜约72×72×240mm”“重量｜约330g”“保温时长｜约6小时”“保冷时长｜约12小时”。页面任何位置不得出现“竞品参考/待实测”。底部注“具体表现受环境、初始温度和使用方式影响”。
+
+英文提示词 / English prompt
+
+Parameter page. Headline “参数清楚，选择更安心”. Exact table: “容量｜600ml”, “材质｜316不锈钢”, “颜色｜白色”, “尺寸｜约72×72×240mm”, “重量｜约330g”, “保温时长｜约6小时”, “保冷时长｜约12小时”. Never show the internal note “竞品参考/待实测” anywhere. Footer “具体表现受环境、初始温度和使用方式影响”.
+
+详情页-07｜1152x2688, 9:16
+
+中文提示词 / Chinese prompt
+
+收口页，白色极简品牌空间，产品和小何家Logo形成稳定构图。主标题“把冷热，装进每天的顺手里”。副标题“600ml容量｜简约白色｜通勤办公皆宜”。底部产品名“小何家316不锈钢保温杯”。不添加折扣、销量、认证或未确认功能。
+
+英文提示词 / English prompt
+
+Closing page in a minimal white brand space, exact product and 小何家 logo. Headline “把冷热，装进每天的顺手里”. Subtitle “600ml容量｜简约白色｜通勤办公皆宜”. Footer product name “小何家316不锈钢保温杯”. No discount, sales volume, certification or unconfirmed feature.
+
+横版封面｜1920x1088, 16:9
+
+中文提示词 / Chinese prompt
+
+高级简约白色横版电商封面，产品完整位于右侧，左侧文字区，Logo左上。精确呈现“小何家”“316不锈钢保温杯”“一杯冷热，通勤办公都顺手”“600ml容量”“简约白色”“男女通用”。保持杯体原样，不新增配件和文字。
+
+英文提示词 / English prompt
+
+Premium minimal white horizontal ecommerce cover, complete exact product on the right and text area on the left, logo upper-left. Render exactly “小何家”, “316不锈钢保温杯”, “一杯冷热，通勤办公都顺手”, “600ml容量”, “简约白色”, “男女通用”. Preserve the product, no extra accessories or text.
+
+接口建议 / API Settings
+
+model: gpt-image-2
+mode: image-edit
+n: 1
+response_format: url
+images: 产品白底图 + 小何家Logo + 四视图细节图
+API密钥不写入文档。

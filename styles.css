@@ -213,3 +213,16 @@ dialog{border:1px solid white;border-radius:20px;padding:0;color:#25322b;backgro
 #detail-content #copy-status{font-size:12px;min-height:22px;margin:10px 0 0;color:#394133}
 .copy-fallback{width:100%;min-height:180px;resize:vertical;font:inherit;line-height:1.6;border:1px solid #ccc;border-radius:8px;padding:10px}
 *,*::before,*::after{-webkit-text-stroke:0!important;text-shadow:none!important}
+
+/* Preserve the supplied covers, including their full edges and proportions. */
+.cover img{object-fit:contain;background:#eeeae4}
+.capability .skill-panel{left:12px;right:12px}
+#detail[data-kind="image"]{max-width:760px}
+#detail[data-kind="image"] #detail-content .work-media{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:0}
+#detail[data-kind="video"] #detail-content .work-media{display:block;width:100%;height:auto;max-height:65svh;background:#111}
+#detail[data-kind="text"]{max-width:760px}
+#detail-content .prompt-body{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:14px;line-height:1.9;color:#20241f;user-select:text}
+#detail-content .work-status{font-size:12px;line-height:1.5;margin:8px 0;color:#5d6259}
+#detail-content .work-status:empty{display:none}
+.original-work{display:inline-block;font-size:13px;margin:0 0 14px;text-underline-offset:4px}
+.copy-prompt{margin-top:18px}

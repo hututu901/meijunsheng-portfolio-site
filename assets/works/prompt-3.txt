@@ -1,0 +1,58 @@
+小何家偏光墨镜
+最终版双语 API 生图提示词
+
+版本说明：本文件是提交给图像生成 API 的生产提示词。主图、封面、详情页均生成带准确中文文案的可用成品；白底四视图仅作为产品身份锁定素材，不加入广告文字。
+
+一、输入素材与统一锁定
+
+输入图1：偏光墨镜白底图，作为唯一产品外观参考。输入图2：小何家品牌 Logo，仅用于品牌识别，不参考其背景、文字排版或其他内容。辅助结构参考：小何家偏光墨镜-白底四视图加细节-1K.png。
+
+中文产品锁定：使用输入图1作为唯一产品外观参考。严格保持同一副墨镜：黑色复古方框、方圆过渡的镜框轮廓、灰色渐变镜片（上深下浅）、对称鼻梁、黑色双镜腿、镜框厚度、镜片比例、镜腿连接关系完全一致。产品不得改款、换色、加装饰。
+
+English product lock: Use input image 1 as the only authoritative product appearance reference. Lock the exact same sunglasses: black retro square frame with softly rounded lower corners, grey gradient lenses darker at the top and lighter at the bottom, symmetrical bridge, two black temples, identical frame thickness, lens proportions and temple connections. Do not redesign, recolor or decorate the product.
+
+统一负面约束：禁止产品漂移、其他框型、彩色镜片、金属镜架、额外 Logo、额外文字、乱码、错别字、多余墨镜、墨镜盒、无关配件、人物五官变形、夸大或医疗化功效、绝对化承诺、水印。所有中文必须逐字准确清晰。
+
+Universal negative constraints: Avoid product drift, different frame shapes, colored lenses, metal frames, extra logos, extra text, garbled writing, duplicate glasses, cases, unrelated accessories, distorted faces or hands, medical or exaggerated claims, absolute promises and watermarks. All Chinese text must be rendered exactly and clearly.
+
+二、参数与文案边界
+
+已确认传播方向：偏光镜片、UV400、黑色复古方框、灰色渐变镜片、男女通用。
+
+镜片材质 TAC、镜框材质 PC、约55/18/140/140mm、约25g，均为同类竞品参考值，不是本品实测；详情页保留“约”和“实际以实物为准”。
+
+不生成医疗、治疗、百分百防护、绝对不压鼻等无依据表述；不添加认证、奖项、折扣或第三方品牌。
+
+三、逐张 API 提示词
+
+主图 01｜1:1｜1K
+
+中文：成品电商主图，正方形1:1，1024x1024，写实摄影与精致电商视觉结合。使用输入图1作为唯一产品外观参考，使用输入图2仅作为“小何家”Logo参考。严格保持黑色复古方框、灰色渐变镜片、对称鼻梁和双镜腿结构完全一致。曜石黑背景结合低角度道路反光光纹，产品大幅位于画面右侧，左侧留出清晰信息区。左上放置原始“小何家”Logo，标题和副标题在左侧中上区域，底部设置痛点横幅，产品不得被文字遮挡。必须逐字生成：主标题“强光刺眼？先把眩光挡在外面”；副标题“偏光镜片 × UV400，日常驾驶和户外出行更从容”；标签“小何家 / 偏光镜片 / UV400 / 复古方框 / 男女通用”；底部横幅“路面反光刺眼？偏光视野更清晰”。所有中文清晰无错别字。禁止产品漂移、额外Logo、乱码、医疗化功效、多余墨镜和水印。English: Finished ecommerce main image, square 1:1, 1024x1024, realistic photography with refined ecommerce art direction. Use input image 1 as the only product appearance reference and input image 2 only for the original 小何家 logo. Keep the exact black retro square frame, grey gradient lenses, symmetrical bridge and two temples. Use an obsidian-black background with restrained low-angle road-reflection light. Place the large product on the right and a clean information area on the left. Put the original 小何家 logo at upper left, headline and subtitle in the upper-left area, and a pain-point banner at the bottom; text must not cover the product. Render exactly: “强光刺眼？先把眩光挡在外面”; “偏光镜片 × UV400，日常驾驶和户外出行更从容”; “小何家 / 偏光镜片 / UV400 / 复古方框 / 男女通用”; “路面反光刺眼？偏光视野更清晰”. Clear Chinese, no spelling errors. Avoid product drift, extra logos, garbled text, medical claims, duplicate glasses and watermark.
+封面 01｜16:9｜1K
+
+中文：成品电商横版封面，16:9，1536x864，写实驾驶通勤场景，从车内观察视角拍摄，窗外自然晨光和道路景深，产品清晰可见但不做时尚大片摆拍。使用输入图1锁定同一副黑色复古方框、灰色渐变镜片墨镜，输入图2仅用于原始“小何家”Logo。左上放Logo，主标题置于左侧安全区，产品与生活场景位于右侧，文字不得覆盖镜片。准确生成文字：“看得清阳光，也看得清路”“小何家偏光墨镜｜驾驶通勤，一路看清”“偏光镜片 / UV400 / 轻量镜架”。禁止乱码、错别字、产品变形、多余墨镜和水印。English: Finished ecommerce cover image, landscape 16:9, 1536x864, realistic driving commute scene viewed from inside a car, natural daylight through the windshield and road depth. The product is clear but not fashion-editorial. Use input image 1 to lock the exact black retro square sunglasses with grey gradient lenses, and input image 2 only for the original 小何家 logo. Place the logo upper left, headline in the left safe area, product and lifestyle scene on the right, and keep text off the lenses. Render exactly: “看得清阳光，也看得清路”; “小何家偏光墨镜｜驾驶通勤，一路看清”; “偏光镜片 / UV400 / 轻量镜架”. Avoid garbled text, spelling errors, product deformation, duplicate glasses and watermark.
+详情页 01-05｜9:16｜1K
+
+以下详情页均使用：成品竖版电商详情页切片，9:16，1024x1820，统一黑灰、暖金和少量橙色强调系统；使用输入图1锁定同一副墨镜，输入图2仅放置原始“小何家”Logo；每屏只突出一个主信息，文字避开上下边缘；所有中文逐字准确、无乱码；禁止产品漂移、额外Logo、额外墨镜、夸大功效和水印。
+
+详情页01：标题“看得清阳光，也看得清路”；副标题“偏光镜片 × UV400｜驾驶、通勤、户外，一副从容应对”；标签“核心卖点 / 日常出行”。产品大幅结合道路反光光纹，底部光带承接下一屏。
+
+详情页02：标题“不是只把世界变暗”；副标题“路面、玻璃、水面反光，才是强光出行的干扰”；标签“强光刺眼 / 反光干扰 / 视野更从容”。上下对比反光干扰与自然观察感，并嵌入偏光镜片细节。
+
+详情页03：标题“灰色渐变，光感更自然”；副标题“UV400 防紫外线｜强光下克制遮挡，日常视野仍显自然”；标签“灰色渐变镜片 / UV400”。展现镜片透光、渐变和边缘细节，背景为明亮户外树影。
+
+详情页04：标题“复古方框，简单但有轮廓”；副标题“不抢穿搭，也不挑场景｜男女通用，日常更好搭”；标签“通勤 / 旅行 / 男女通用”。一男一女通勤局部侧脸佩戴同款产品，产品细节作为视觉锚点。
+
+详情页05：标题“轻量镜架，从通勤到远行”；副标题“圆润框缘｜镜片宽约55mm｜鼻梁宽约18mm｜镜腿长约140mm｜镜框总宽约140mm｜重量约25g”；标签“复古方框 / 轻量镜架 / 实际以实物为准”。以结构细节、尺寸线和车内收口场景结合，底部准确生成“把眩光留在身后”“以上为同类参考值，实际以实物为准”。
+
+四、生成后检查
+
+同一副黑色复古方框、灰色渐变镜片墨镜，框型、比例、镜腿和连接关系不漂移。
+
+小何家 Logo 使用原始图形且不变形、不新增其他品牌。
+
+主图1:1、封面16:9、详情页9:16，中文逐字正确。
+
+详情页每屏分工不同，主次清楚，不重复生成独立海报结构。
+
+约数值保留“约”，并在参数页注明实际以实物为准。
