@@ -4,8 +4,11 @@ const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelect
 const scroller=document.querySelector('.pages'),scrollCue=document.querySelector('#scroll-cue');
 const hashes=['intro','skills','work','archive'],titles=['首页','能力','作品','创作方法'];
 const statusEl=document.querySelector('#play-status'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const clips=[1,2,3,4].map(n=>({src:`素材/镜头${n}.mp4`,end:`assets/clip-${n}-end.jpg`}));
-const videos=clips.map(c=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('playsinline','');v.src=c.src;document.querySelector('.scene').append(v);return v;});
+const clips=[1,2,3,4].map(n=>({src:`assets/videos/clip-${n}.mp4`,end:`assets/clip-${n}-end.jpg`}));
+const videos=clips.map(()=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='none';v.setAttribute('playsinline','');document.querySelector('.scene').append(v);return v;});
+const visited=new Set();
+function prepareVideo(i){const v=videos[i];if(!v)return;v.preload='auto';if(!v.getAttribute('src')){v.src=clips[i].src;v.load();}}
+function prepareNext(i){if(!reduced.matches&&!navigator.connection?.saveData&&i===current&&!visited.has(i+1))prepareVideo(i+1);}
 clips.forEach(c=>{const img=new Image();img.src=c.end;});
 let current=-1,version=0,watchdog,filter='image',filterVersion=0;
 const entryAnimations=new Set();
@@ -43,35 +46,46 @@ function reveal(i,token){
  });
  if(i===2)animateCovers(350);
 }
-function settle(i,token){if(token!==version)return;clearTimeout(watchdog);videos.forEach(v=>v.pause());still.src=clips[i].end;videos.forEach(v=>v.classList.remove('visible'));reveal(i,token);}
+let stopPlayback=()=>{};
+function settle(i,token){if(token!==version)return;stopPlayback();videos.forEach(v=>v.pause());still.src=clips[i].end;videos.forEach(v=>v.classList.remove('visible'));reveal(i,token);prepareNext(i);}
 async function showPage(i){
- if(i<0||i>3)return;const token=++version;clearTimeout(watchdog);cancelEntrances();nav.forEach((b,n)=>n===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- videos.forEach(v=>v.pause());if(current>=0)pages[current].classList.add('leaving');
- if(current>=0&&!reduced.matches)await new Promise(r=>setTimeout(r,120));if(token!==version)return;
+ if(i<0||i>3||i===current)return;const token=++version;stopPlayback();cancelEntrances();nav.forEach((b,n)=>n===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ videos.forEach((v,n)=>{v.pause();v.classList.remove('visible');if(n!==i&&n!==i+1&&v.getAttribute('src')){v.removeAttribute('src');v.load();}});
  current=i;studio.dataset.page=i;scrollCue.hidden=i===3;pages.forEach((p,n)=>{p.hidden=false;p.inert=true;p.classList.remove('revealed','leaving');});
  try{history.replaceState(null,'','#'+hashes[i]);}catch{}
- if(reduced.matches){settle(i,token);return;}const v=videos[i];v.currentTime=0;
- v.onended=()=>settle(i,token);v.onerror=()=>settle(i,token);
- v.ontimeupdate=()=>{if(v.duration&&v.currentTime>=v.duration-.55)reveal(i,token);};
- v.onplaying=()=>{const swap=()=>{if(token!==version)return;videos.forEach(x=>x.classList.toggle('visible',x===v));};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(swap);else swap();};
- watchdog=setTimeout(()=>settle(i,token),10000);
- try{await v.play();if(token!==version)v.pause();}catch{settle(i,token);}
+ still.src=clips[i].end;reveal(i,token);
+ const seen=visited.has(i);visited.add(i);
+ if(reduced.matches||seen){settle(i,token);return;}
+ const v=videos[i];let active=true,frameId=null,stallTimer;
+ stopPlayback=()=>{active=false;clearTimeout(watchdog);clearTimeout(stallTimer);if(frameId!==null&&v.cancelVideoFrameCallback)v.cancelVideoFrameCallback(frameId);v.onended=v.onerror=v.onplaying=v.onwaiting=v.oncanplaythrough=null;};
+ const valid=()=>active&&token===version;
+ const finish=()=>{if(valid())settle(i,token);};
+ v.onended=finish;v.onerror=finish;
+ v.oncanplaythrough=()=>{if(valid())prepareNext(i);};
+ v.onwaiting=()=>{clearTimeout(stallTimer);stallTimer=setTimeout(finish,650);};
+ v.onplaying=()=>{
+  if(!valid())return;clearTimeout(stallTimer);
+  const swap=()=>{if(!valid())return;frameId=null;clearTimeout(watchdog);v.classList.add('visible');watchdog=setTimeout(finish,6000);};
+  if(v.requestVideoFrameCallback){if(frameId!==null)v.cancelVideoFrameCallback(frameId);frameId=v.requestVideoFrameCallback(swap);}else swap();
+ };
+ watchdog=setTimeout(finish,800);
+ try{prepareVideo(i);v.currentTime=0;await v.play();if(!valid()&&(token===version||current!==i))v.pause();}catch{finish();}
 }
-let scrollTimer, pendingPage=-1;
-function activatePage(i){if(i===current||i===pendingPage)return;pendingPage=i;showPage(i).finally(()=>{if(pendingPage===i)pendingPage=-1;});}
+let scrollTimer,scrollFrame=0;
+function activatePage(i){if(i!==current)showPage(i);}
 function scrollFinished(){
  clearTimeout(scrollTimer);if(detail.open)return;
  const height=scroller.clientHeight;if(!height)return;
  const i=Math.max(0,Math.min(3,Math.round(scroller.scrollTop/height)));
  if(Math.abs(scroller.scrollTop-i*height)<3)activatePage(i);
 }
-scroller.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(scrollFinished,130);},{passive:true});
+scroller.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;if(!detail.open&&scroller.clientHeight)activatePage(Math.max(0,Math.min(3,Math.round(scroller.scrollTop/scroller.clientHeight))));});clearTimeout(scrollTimer);scrollTimer=setTimeout(scrollFinished,80);},{passive:true});
 scroller.addEventListener('scrollend',scrollFinished);
 function navigateTo(i){
  if(i<0||i>3||detail.open)return;
  const top=i*scroller.clientHeight;
- if(Math.abs(scroller.scrollTop-top)<3){showPage(i);return;}
- scroller.scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
+ activatePage(i);
+ scroller.scrollTo({top,behavior:'instant'});
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigateTo(Number(b.dataset.go))));
 scrollCue.addEventListener('click',()=>navigateTo(current+1));
