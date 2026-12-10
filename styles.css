@@ -226,3 +226,25 @@ dialog{border:1px solid white;border-radius:20px;padding:0;color:#25322b;backgro
 #detail-content .work-status:empty{display:none}
 .original-work{display:inline-block;font-size:13px;margin:0 0 14px;text-underline-offset:4px}
 .copy-prompt{margin-top:18px}
+
+/* Fast, explicit loading states for covers and work details. */
+.cover-track{touch-action:pan-x;cursor:grab;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.cover-track.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.cover-track.bounce{animation:cover-shelf-bounce .46s cubic-bezier(.2,.8,.25,1)}
+@keyframes cover-shelf-bounce{0%{transform:translateX(0)}35%{transform:translateX(-7px)}68%{transform:translateX(3px)}100%{transform:translateX(0)}}
+.cover{border:0;box-shadow:0 10px 24px rgba(25,28,24,.18),0 2px 5px rgba(25,28,24,.12);isolation:isolate}
+.cover img{position:relative;z-index:1;opacity:0;transition:opacity .22s ease}
+.cover.is-loaded img{opacity:1}
+.cover.is-error img{opacity:.45}
+.loading-spinner{display:inline-block;width:24px;height:24px;border:2px solid rgba(32,36,31,.18);border-top-color:rgba(32,36,31,.82);border-radius:50%;animation:loading-spin .72s linear infinite}
+.cover-loader{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;animation:cover-loading-spin .72s linear infinite}
+@keyframes loading-spin{to{transform:rotate(360deg)}}
+@keyframes cover-loading-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.work-media-shell{position:relative;display:grid;place-items:center;min-height:140px;border-radius:10px;background:#f1f0ec;overflow:hidden}
+.work-media-shell .detail-spinner{position:absolute;z-index:2}
+.work-media-shell .work-media{opacity:0;transition:opacity .22s ease}
+.work-media-shell.is-loaded .work-media{opacity:1}
+.work-description{font-size:14px!important;line-height:1.7!important;color:#333a31!important;margin:0 0 18px!important}
+#detail-content .detail-spinner{margin:18px auto}
+#detail-content .work-media-shell + .work-status{min-height:18px}
+@media(prefers-reduced-motion:reduce){.cover-track.bounce{animation:none}.loading-spinner{animation:none}.cover img,.work-media-shell .work-media{transition:none}}
